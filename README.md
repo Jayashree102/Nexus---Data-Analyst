@@ -1,5 +1,7 @@
 # AI Data Analyst — Local Data Intelligence Tool
 
+Live demo: https://nexus-f39y.onrender.com/
+
 AI Data Analyst is a full-stack web application that allows users to upload datasets (CSV/Excel) and ask questions about them in plain English. The app provides real computed answers (not guesses), interactive charts, and clear explanations — all running locally on your machine with zero external APIs.
 
 ## Key Features
