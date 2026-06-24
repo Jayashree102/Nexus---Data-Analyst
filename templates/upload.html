@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Upload Dataset - AI Data Analyst{% endblock %}
+
+{% block content %}
+<div class="upload-page">
+    <h1 class="page-title">
+        <div class="title-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+        Upload Dataset
+    </h1>
+
+    <!-- Drop Zone (empty state) -->
+    <div class="clay-card drop-zone-card" id="drop-zone-card">
+        <div class="drop-zone" id="drop-zone">
+            <!-- Clay-style file drop illustration -->
+            <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" class="drop-svg" id="drop-illustration">
+                <defs>
+                    <filter id="clay-drop" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="-3" dy="-3" stdDeviation="3" flood-color="rgba(255,255,255,0.6)" flood-opacity="0.6"/>
+                        <feDropShadow dx="3" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,0.1)" flood-opacity="0.4"/>
+                    </filter>
+                </defs>
+                <!-- Tray/folder -->
+                <rect x="40" y="100" width="160" height="60" rx="20" fill="#E8DED5" filter="url(#clay-drop)"/>
+                <rect x="55" y="90" width="130" height="20" rx="10" fill="#DDD0C5" filter="url(#clay-drop)"/>
+                <!-- Document dropping in -->
+                <rect x="80" y="20" width="80" height="95" rx="14" fill="#FFFFFF" filter="url(#clay-drop)" class="drop-doc"/>
+                <!-- Document lines -->
+                <rect x="95" y="40" width="50" height="6" rx="3" fill="#D4C8BE"/>
+                <rect x="95" y="52" width="38" height="6" rx="3" fill="#D4C8BE"/>
+                <rect x="95" y="64" width="45" height="6" rx="3" fill="#D4C8BE"/>
+                <rect x="95" y="76" width="30" height="6" rx="3" fill="#D4C8BE"/>
+                <!-- Arrow down -->
+                <polygon points="120,88 110,80 130,80" fill="#A78BFA"/>
+            </svg>
+            <p class="drop-text">Drag and drop your CSV or Excel file here</p>
+            <p class="drop-subtext">or click to browse</p>
+            <input type="file" id="file-input" accept=".csv,.xlsx,.xls" style="display:none;">
+            <button class="clay-btn clay-btn-primary" id="btn-browse" onclick="document.getElementById('file-input').click()">
+                <div class="btn-icon-wrap"><i class="fa-solid fa-folder-open"></i></div>
+                Browse Files
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading state -->
+    <div class="clay-card loading-card" id="upload-loading" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p>Processing your dataset...</p>
+    </div>
+
+    <!-- Preview Section (shown after upload) -->
+    <div class="preview-section" id="preview-section" style="display:none;">
+        <!-- File info bar -->
+        <div class="clay-card file-info-card" id="file-info-card">
+            <div class="file-info-header">
+                <div class="file-icon-wrap"><i class="fa-solid fa-file-csv"></i></div>
+                <div class="file-info-text">
+                    <h3 id="file-name">dataset.csv</h3>
+                    <p id="file-meta">0 rows x 0 columns</p>
+                </div>
+                <div class="file-actions">
+                    <a href="/analyze" class="clay-btn clay-btn-primary" id="btn-start-analyzing">
+                        <div class="btn-icon-wrap"><i class="fa-solid fa-comments"></i></div>
+                        Start Analyzing
+                    </a>
+                    <a href="/insights" class="clay-btn clay-btn-secondary" id="btn-view-insights">
+                        <div class="btn-icon-wrap"><i class="fa-solid fa-lightbulb"></i></div>
+                        View Insights
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Quality Score -->
+        <div class="quality-grid" id="quality-grid">
+            <div class="clay-card quality-card" id="quality-overall">
+                <div class="quality-icon-wrap overall"><i class="fa-solid fa-star"></i></div>
+                <div class="quality-value" id="quality-score">0</div>
+                <div class="quality-label">Quality Score</div>
+                <div class="quality-bar"><div class="quality-bar-fill" id="quality-bar-fill"></div></div>
+            </div>
+            <div class="clay-card quality-card" id="quality-completeness">
+                <div class="quality-icon-wrap completeness"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="quality-value" id="completeness-value">0%</div>
+                <div class="quality-label">Completeness</div>
+            </div>
+            <div class="clay-card quality-card" id="quality-duplicates">
+                <div class="quality-icon-wrap duplicates"><i class="fa-solid fa-copy"></i></div>
+                <div class="quality-value" id="duplicates-value">0</div>
+                <div class="quality-label">Duplicate Rows</div>
+            </div>
+            <div class="clay-card quality-card" id="quality-outliers">
+                <div class="quality-icon-wrap outliers"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="quality-value" id="outliers-value">0</div>
+                <div class="quality-label">Outliers Detected</div>
+            </div>
+        </div>
+
+        <!-- Column Info Table -->
+        <div class="clay-card columns-card" id="columns-card">
+            <h3 class="card-title">
+                <div class="title-icon-wrap small"><i class="fa-solid fa-table-columns"></i></div>
+                Column Details
+            </h3>
+            <div class="table-wrap">
+                <table class="clay-table" id="columns-table">
+                    <thead>
+                        <tr>
+                            <th>Column Name</th>
+                            <th>Type</th>
+                            <th>Non-Null</th>
+                            <th>Unique</th>
+                            <th>Sample Values</th>
+                        </tr>
+                    </thead>
+                    <tbody id="columns-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Imbalance Warnings -->
+        <div class="clay-card warnings-card" id="imbalance-warnings" style="display:none;">
+            <h3 class="card-title">
+                <div class="title-icon-wrap small warning"><i class="fa-solid fa-circle-exclamation"></i></div>
+                Data Warnings
+            </h3>
+            <div id="warnings-list"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% if request.args.get('loaded') == 'sample' %}
+<script>
+    // Auto-load the preview for sample data
+    document.addEventListener('DOMContentLoaded', () => {
+        fetch('/api/dataset-info')
+            .then(r => r.json())
+            .then(data => {
+                if (data.loaded) {
+                    showPreview({
+                        filename: data.filename,
+                        rows: data.rows,
+                        columns: data.columns,
+                        quality: data.quality
+                    });
+                }
+            });
+    });
+</script>
+{% endif %}
+{% endblock %}

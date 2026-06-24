@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Data Analyst - Upload datasets and ask questions in plain English to get computed answers, charts, and explanations.">
+    <title>{% block title %}AI Data Analyst{% endblock %}</title>
+
+    <!-- Google Fonts - Nunito (rounded, claymorphism-friendly) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons (no emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon-wrap">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+            <span class="brand-text">DataLens</span>
+        </div>
+
+        <ul class="nav-links">
+            <li>
+                <a href="/" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" id="nav-home">
+                    <div class="nav-icon-wrap"><i class="fa-solid fa-house"></i></div>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="/upload" class="nav-link {% if request.endpoint == 'upload_page' %}active{% endif %}" id="nav-upload">
+                    <div class="nav-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <span>Upload</span>
+                </a>
+            </li>
+            <li>
+                <a href="/analyze" class="nav-link {% if request.endpoint == 'analyze_page' %}active{% endif %}" id="nav-analyze">
+                    <div class="nav-icon-wrap"><i class="fa-solid fa-comments"></i></div>
+                    <span>Analyze</span>
+                </a>
+            </li>
+            <li>
+                <a href="/insights" class="nav-link {% if request.endpoint == 'insights_page' %}active{% endif %}" id="nav-insights">
+                    <div class="nav-icon-wrap"><i class="fa-solid fa-lightbulb"></i></div>
+                    <span>Insights</span>
+                </a>
+            </li>
+            <li>
+                <a href="/history" class="nav-link {% if request.endpoint == 'history_page' %}active{% endif %}" id="nav-history">
+                    <div class="nav-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <span>History</span>
+                </a>
+            </li>
+            <li>
+                <a href="/settings" class="nav-link {% if request.endpoint == 'settings_page' %}active{% endif %}" id="nav-settings">
+                    <div class="nav-icon-wrap"><i class="fa-solid fa-gear"></i></div>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-text">
+                <i class="fa-solid fa-code"></i> Built with Flask + pandas
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

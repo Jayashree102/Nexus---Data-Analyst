@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Query History - AI Data Analyst{% endblock %}
+
+{% block content %}
+<div class="history-page">
+    <h1 class="page-title">
+        <div class="title-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        Query History
+    </h1>
+    <p class="page-subtitle">An audit trail of every question you have asked and the computed results</p>
+
+    <div class="history-timeline" id="history-timeline">
+        <div class="history-loading" id="history-loading">
+            <div class="loading-spinner"></div>
+            <p>Loading history...</p>
+        </div>
+    </div>
+
+    <div class="history-empty clay-card" id="history-empty" style="display:none;">
+        <div class="no-data-icon-wrap"><i class="fa-solid fa-comment-slash"></i></div>
+        <h3>No queries yet</h3>
+        <p>Start asking questions on the Analysis workspace to build your history.</p>
+        <a href="/analyze" class="clay-btn clay-btn-primary">
+            <div class="btn-icon-wrap"><i class="fa-solid fa-comments"></i></div>
+            Go to Analysis
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Settings - AI Data Analyst{% endblock %}
+
+{% block content %}
+<div class="settings-page">
+    <h1 class="page-title">
+        <div class="title-icon-wrap"><i class="fa-solid fa-gear"></i></div>
+        Settings
+    </h1>
+    <p class="page-subtitle">Customize your analysis experience</p>
+
+    <div class="settings-grid">
+        <!-- Show Generated Code Toggle -->
+        <div class="clay-card setting-card" id="setting-show-code">
+            <div class="setting-info">
+                <div class="setting-icon-wrap">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="setting-text">
+                    <h3>Show Generated Code</h3>
+                    <p>Display the pandas code that was generated and executed for each query answer in the Analysis workspace.</p>
+                </div>
+            </div>
+            <div class="setting-control">
+                <label class="clay-toggle" id="toggle-show-code">
+                    <input type="checkbox" id="show-code-checkbox" {% if show_code %}checked{% endif %} onchange="updateShowCode(this.checked)">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Session Info -->
+        <div class="clay-card setting-card" id="setting-session">
+            <div class="setting-info">
+                <div class="setting-icon-wrap">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div class="setting-text">
+                    <h3>About This Application</h3>
+                    <p>AI Data Analyst is a local, offline tool built with Flask and pandas. All natural language understanding is done through a rule-based keyword matching engine and no external APIs are used.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="clay-card setting-card" id="setting-tech">
+            <div class="setting-info">
+                <div class="setting-icon-wrap">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="setting-text">
+                    <h3>Technology Stack</h3>
+                    <div class="tech-badges">
+                        <span class="tech-badge"><i class="fa-brands fa-python"></i> Python / Flask</span>
+                        <span class="tech-badge"><i class="fa-solid fa-table"></i> pandas</span>
+                        <span class="tech-badge"><i class="fa-solid fa-chart-simple"></i> Chart.js</span>
+                        <span class="tech-badge"><i class="fa-solid fa-database"></i> SQLite</span>
+                        <span class="tech-badge"><i class="fa-brands fa-html5"></i> HTML / CSS / JS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function updateShowCode(enabled) {
+    try {
+        await fetch('/api/settings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ show_code: enabled })
+        });
+    } catch (e) {
+        console.error('Failed to update setting:', e);
+    }
+}
+</script>
+{% endblock %}

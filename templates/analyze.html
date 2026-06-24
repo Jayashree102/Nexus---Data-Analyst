@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Analysis Workspace - AI Data Analyst{% endblock %}
+
+{% block content %}
+<div class="analyze-page">
+    {% if not has_data %}
+    <!-- No Data State -->
+    <div class="no-data-state">
+        <div class="clay-card no-data-card">
+            <div class="no-data-icon-wrap"><i class="fa-solid fa-database"></i></div>
+            <h2>No Dataset Loaded</h2>
+            <p>Upload a dataset or load sample data to start analyzing.</p>
+            <div class="no-data-buttons">
+                <a href="/upload" class="clay-btn clay-btn-primary" id="btn-go-upload">
+                    <div class="btn-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    Upload Dataset
+                </a>
+                <button class="clay-btn clay-btn-secondary" id="btn-load-sample-analyze" onclick="loadSample()">
+                    <div class="btn-icon-wrap"><i class="fa-solid fa-flask"></i></div>
+                    Load Sample Data
+                </button>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Analysis Workspace -->
+    <div class="workspace-layout">
+        <!-- Left: Chat Panel -->
+        <div class="chat-panel" id="chat-panel">
+            <div class="chat-header clay-card">
+                <div class="chat-header-left">
+                    <div class="title-icon-wrap small"><i class="fa-solid fa-comments"></i></div>
+                    <h2>Ask a Question</h2>
+                </div>
+                <div class="chat-dataset-badge">
+                    <i class="fa-solid fa-database"></i>
+                    <span id="chat-dataset-name">Loading...</span>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <!-- Welcome message -->
+                <div class="chat-message assistant-message">
+                    <div class="message-avatar">
+                        <div class="avatar-icon-wrap"><i class="fa-solid fa-robot"></i></div>
+                    </div>
+                    <div class="message-bubble clay-card">
+                        <p>Welcome! Your dataset is loaded and ready to analyze. Try asking questions like:</p>
+                        <ul class="suggestion-list">
+                            <li class="suggestion-item" onclick="askSuggestion(this)">What is the average total_sales by region?</li>
+                            <li class="suggestion-item" onclick="askSuggestion(this)">Show me the sales trend over time</li>
+                            <li class="suggestion-item" onclick="askSuggestion(this)">Top 5 products by profit</li>
+                            <li class="suggestion-item" onclick="askSuggestion(this)">What is the correlation between quantity and profit?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area clay-card" id="chat-input-area">
+                <input type="text" class="chat-input" id="chat-input"
+                       placeholder="Ask a question about your data..."
+                       autocomplete="off">
+                <button class="clay-btn clay-btn-primary chat-send-btn" id="btn-send" onclick="sendQuestion()">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right: Results Panel -->
+        <div class="results-panel" id="results-panel">
+            <div class="results-header clay-card">
+                <div class="title-icon-wrap small"><i class="fa-solid fa-chart-bar"></i></div>
+                <h2>Results</h2>
+            </div>
+
+            <div class="results-content" id="results-content">
+                <div class="results-placeholder">
+                    <div class="placeholder-icon-wrap">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </div>
+                    <p>Ask a question to see results here</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const SHOW_CODE = {{ show_code|default(1) }};
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+<script>
+async function loadSample() {
+    try {
+        const r = await fetch('/api/load-sample', { method: 'POST' });
+        const data = await r.json();
+        if (data.success) {
+            window.location.reload();
+        } else {
+            alert(data.error || 'Failed to load sample data');
+        }
+    } catch(e) {
+        alert('Error: ' + e.message);
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Insights Dashboard - AI Data Analyst{% endblock %}
+
+{% block content %}
+<div class="insights-page">
+    <div class="page-header">
+        <h1 class="page-title">
+            <div class="title-icon-wrap"><i class="fa-solid fa-lightbulb"></i></div>
+            Insights Dashboard
+        </h1>
+        <p class="page-subtitle">Auto-discovered patterns, trends, and notable findings from your dataset</p>
+    </div>
+
+    <!-- Insights header illustration -->
+    <div class="insights-header-accent">
+        <svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" class="insights-svg">
+            <defs>
+                <filter id="clay-ins" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="-2" dy="-2" stdDeviation="2" flood-color="rgba(255,255,255,0.6)" flood-opacity="0.6"/>
+                    <feDropShadow dx="3" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.1)" flood-opacity="0.4"/>
+                </filter>
+            </defs>
+            <!-- Magnifying glass over chart -->
+            <rect x="30" y="35" width="100" height="55" rx="14" fill="#EDE7E0" filter="url(#clay-ins)"/>
+            <rect x="42" y="60" width="16" height="25" rx="6" fill="#F4A261" filter="url(#clay-ins)"/>
+            <rect x="64" y="48" width="16" height="37" rx="6" fill="#A78BFA" filter="url(#clay-ins)"/>
+            <rect x="86" y="55" width="16" height="30" rx="6" fill="#81B29A" filter="url(#clay-ins)"/>
+            <circle cx="108" cy="35" r="18" fill="none" stroke="#B5838D" stroke-width="4" filter="url(#clay-ins)"/>
+            <line x1="121" y1="48" x2="135" y2="62" stroke="#B5838D" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+
+    {% if not has_data %}
+    <div class="no-data-state">
+        <div class="clay-card no-data-card">
+            <div class="no-data-icon-wrap"><i class="fa-solid fa-database"></i></div>
+            <h2>No Dataset Loaded</h2>
+            <p>Upload a dataset to see auto-generated insights.</p>
+            <a href="/upload" class="clay-btn clay-btn-primary">
+                <div class="btn-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                Upload Dataset
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="insights-grid" id="insights-grid">
+        <div class="insights-loading" id="insights-loading">
+            <div class="loading-spinner"></div>
+            <p>Loading insights...</p>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if has_data %}
+<script src="{{ url_for('static', filename='js/insights.js') }}"></script>
+{% endif %}
+{% endblock %}
